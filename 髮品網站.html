@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>髦髦| MOMO HAIRSTYLE</title>
+    <style>
+        /* --- 1. CSS 樣式設計 --- */
+        :root {
+            --primary-color: #000000;
+            --accent-color: #2148d5;
+            --bg-color: #f4f4f4;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            position: relative;
+            overflow-x: hidden; /* 防止水平卷軸出現 */
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+        .bg-shape {
+        position: fixed; /* 固定在背景，滾動時不會動 */
+        border-radius: 50%;
+        filter: blur(70px); /* 模糊效果，數值越大越朦朧 */
+        z-index: -1; /* 放在最底層 */
+        opacity: 0.6; /* 透明度 */
+        }
+        .shape-1 {
+        width: 400px;
+        height: 400px;
+        background: #3498db;
+        top: -100px;
+        left: -100px;
+        animation: float 6s ease-in-out infinite; /* 加入簡單的浮動動畫 */
+        }
+        .shape-2 {
+        width: 300px;
+        height: 300px;
+        background: #e7a33c;
+        bottom: -50px;
+        right: -50px;
+        animation: float 8s ease-in-out infinite reverse;
+        }
+        .shape-3 {
+        width: 180px;
+        height: 180px;
+        background: #f10f0f;
+        top: 40%;
+        left: 60%;
+        opacity: 0.4;
+}
+        /* 頁首 Header */
+        header {
+            background-color: rgb(2, 80, 119);
+            color: rgb(255, 255, 255);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* 主要內容 Main */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* 商品網格 Grid System */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* 商品卡片 Card Design */
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #ddd; /* 預載背景色 */
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color:rgb(0, 0, 0);
+        }
+
+        .product-desc {
+            color: #777777;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-grow: 1; /* 讓描述佔據剩餘空間，保持按鈕對齊 */
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #db6d00 ;
+        }
+
+        .btn-buy {
+            background-color:rgb(2, 80, 119) ;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-buy:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* 頁尾 Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #333;
+            color: #aaa;
+            margin-top: 3rem;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+    <header>
+        <h1>髦髦 MOMO HAIRSTYLE</h1>
+        <nav>
+            <ul>
+                <li><a href="#">首頁</a></li>
+                <li><a href="#">所有商品</a></li>
+                <li><a href="#">關於我們</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">熱門商品</h2>
+        
+        <div id="product-list" class="product-grid">
+            </div>
+    </main>
+
+    <footer>
+        <p>&copy; MOMO。</p>
+    </footer>
+
+    <script>
+        // 模擬商品資料庫 (JSON 格式)
+        const products = [
+            {
+                id: 1,
+                name: "R.O.8髮浴系列",
+                price: 800,
+                description: "高效補水、溫和潔淨，適合日常清爽洗髮。",
+                image: "IMG_7520.HEIC.jpg"
+            },
+            {
+                id: 2,
+                name: "日本AQUA碳酸泉",
+                price: 3500,
+                description: "來自日本的AQUA碳酸錠，",
+                image: "IMG_5474.JPG"
+            },
+            {
+                id: 3,
+                name: "ProShia活淬養髮系列",
+                price: 750,
+                description: "深層修護髮絲，注入植物活性成分。",
+                image: "IMG_7941.jpeg"
+            },
+            {
+                id: 4,
+                name: "染膏",
+                price: 600,
+                description: "。",
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60"
+            },
+            {
+                id: 5,
+                name: "R.O.8更新凝膠",
+                price: 700,
+                description: "放鬆頭皮、舒緩壓力。",
+                image: "B09E0B76-E3D3-4965-9051-EB3BAD99A0FB_1_105_c.jpeg"
+            },
+            {
+                id: 6,
+                name: "天使光水乳膜",
+                price: 2000,
+                description: "。",
+                image: "去背的94827307-C20F-4AAB-89CE-612E081BE2A8_1_105_c.png"
+            },
+            {
+                id: 7,
+                name: "SIG礦物泥皂",
+                price: 300,
+                description: "。",
+                image:""
+            }
+        ];
+
+        // 取得 HTML 容器
+        const productContainer = document.getElementById('product-list');
+
+        // 渲染商品函數
+        function renderProducts() {
+            let htmlContent = '';
+
+            products.forEach(product => {
+                // 將數字格式化為貨幣 (例如: 12,900)
+                const formattedPrice = product.price.toLocaleString();
+
+                htmlContent += `
+                    <article class="product-card">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-title">${product.name}</h3>
+                            <p class="product-desc">${product.description}</p>
+                            <div class="product-footer">
+                                <span class="product-price">NT$ ${formattedPrice}</span>
+                                <button class="btn-buy" onclick="addToCart('${product.name}')">瞭解更多</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+
+            productContainer.innerHTML = htmlContent;
+        }
+
+        // 模擬加入購物車功能
+        function addToCart(productName) {
+            alert(`已將「${productName}」加入購物車！`);
+        }
+
+        // 頁面載入後執行渲染
+        window.onload = renderProducts;
+    </script>
+</body>
+</html>
